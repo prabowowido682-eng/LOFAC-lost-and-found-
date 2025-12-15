@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" href="https://public-frontend-cos.metadl.com/mgx/img/favicon.png" type="image/png">
+    <title>Login - LOFAC</title>
+    <link rel="stylesheet" href="./style.css">
+    <link rel="stylesheet" href="./css/components.css">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="container">
+            <div class="nav-brand">
+                <h2>🔍 LOFAC</h2>
+            </div>
+            <ul class="nav-menu">
+                <li><a href="index.html">Beranda</a></li>
+                <li><a href="dashboard.html">Dashboard</a></li>
+                <li><a href="search.html">Pencarian</a></li>
+                <li><a href="map.html">Peta</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Login Section -->
+    <section class="auth-section">
+        <div class="container">
+            <div class="auth-container">
+                <div class="auth-box">
+                    <h2>Masuk ke LOFAC</h2>
+                    <p class="auth-subtitle">Masuk dengan akun kampus Anda</p>
+                    
+                    <form id="loginForm" class="auth-form">
+                        <div class="form-group">
+                            <label for="email">Email Kampus</label>
+                            <input type="email" id="email" name="email" placeholder="nama@kampus.ac.id" required>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="password">Password</label>
+                            <input type="password" id="password" name="password" placeholder="Masukkan password" required>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label class="checkbox-label">
+                                <input type="checkbox" id="remember">
+                                <span>Ingat saya</span>
+                            </label>
+                        </div>
+                        
+                        <button type="submit" class="btn-primary btn-block">Masuk</button>
+                    </form>
+                    
+                    <div class="auth-divider">
+                        <span>atau</span>
+                    </div>
+                    
+                    <p class="auth-switch">
+                        Belum punya akun? <a href="#" id="showRegister">Daftar sekarang</a>
+                    </p>
+                </div>
+
+                <!-- Register Form (Hidden by default) -->
+                <div class="auth-box" id="registerBox" style="display: none;">
+                    <h2>Daftar Akun LOFAC</h2>
+                    <p class="auth-subtitle">Buat akun baru untuk mulai menggunakan LOFAC</p>
+                    
+                    <form id="registerForm" class="auth-form">
+                        <div class="form-group">
+                            <label for="regName">Nama Lengkap</label>
+                            <input type="text" id="regName" name="name" placeholder="Nama lengkap Anda" required>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="regEmail">Email Kampus</label>
+                            <input type="email" id="regEmail" name="email" placeholder="nama@kampus.ac.id" required>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="regPassword">Password</label>
+                            <input type="password" id="regPassword" name="password" placeholder="Minimal 6 karakter" required>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="regConfirmPassword">Konfirmasi Password</label>
+                            <input type="password" id="regConfirmPassword" name="confirmPassword" placeholder="Ulangi password" required>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label class="checkbox-label">
+                                <input type="checkbox" id="agree" required>
+                                <span>Saya setuju dengan syarat dan ketentuan</span>
+                            </label>
+                        </div>
+                        
+                        <button type="submit" class="btn-primary btn-block">Daftar</button>
+                    </form>
+                    
+                    <div class="auth-divider">
+                        <span>atau</span>
+                    </div>
+                    
+                    <p class="auth-switch">
+                        Sudah punya akun? <a href="#" id="showLogin">Masuk</a>
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <script type="module" src="./js/auth.js"></script>
+</body>
+</html>

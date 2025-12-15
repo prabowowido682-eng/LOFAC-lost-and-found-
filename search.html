@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" href="https://public-frontend-cos.metadl.com/mgx/img/favicon.png" type="image/png">
+    <title>Pencarian - LOFAC</title>
+    <link rel="stylesheet" href="./style.css">
+    <link rel="stylesheet" href="./css/components.css">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="container">
+            <div class="nav-brand">
+                <h2>🔍 LOFAC</h2>
+            </div>
+            <ul class="nav-menu">
+                <li><a href="index.html">Beranda</a></li>
+                <li><a href="dashboard.html">Dashboard</a></li>
+                <li><a href="search.html" class="active">Pencarian</a></li>
+                <li><a href="map.html">Peta</a></li>
+                <li class="nav-user">
+                    <div class="user-menu">
+                        <span id="userName">User</span>
+                        <div class="dropdown">
+                            <a href="profile.html">Profil</a>
+                            <a href="#" id="logoutBtn">Keluar</a>
+                        </div>
+                    </div>
+                </li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Search Section -->
+    <section class="search-section">
+        <div class="container">
+            <div class="search-header">
+                <h1>Pencarian Cerdas</h1>
+                <p>Temukan barang hilang atau ditemukan dengan mudah</p>
+            </div>
+
+            <div class="search-container">
+                <div class="search-box">
+                    <input type="text" id="searchInput" placeholder="Cari berdasarkan nama barang, deskripsi, atau lokasi...">
+                    <button class="search-btn" id="searchBtn">🔍 Cari</button>
+                </div>
+
+                <div class="advanced-filters">
+                    <h3>Filter Lanjutan</h3>
+                    <div class="filters-grid">
+                        <div class="filter-group">
+                            <label>Tipe Laporan</label>
+                            <select id="typeFilter">
+                                <option value="">Semua</option>
+                                <option value="lost">Barang Hilang</option>
+                                <option value="found">Barang Ditemukan</option>
+                            </select>
+                        </div>
+
+                        <div class="filter-group">
+                            <label>Kategori</label>
+                            <select id="categoryFilter">
+                                <option value="">Semua Kategori</option>
+                                <option value="elektronik">Elektronik</option>
+                                <option value="dokumen">Dokumen</option>
+                                <option value="pakaian">Pakaian</option>
+                                <option value="aksesoris">Aksesoris</option>
+                                <option value="tas">Tas</option>
+                                <option value="lainnya">Lainnya</option>
+                            </select>
+                        </div>
+
+                        <div class="filter-group">
+                            <label>Lokasi</label>
+                            <select id="locationFilter">
+                                <option value="">Semua Lokasi</option>
+                                <option value="gedung-a">Gedung A</option>
+                                <option value="gedung-b">Gedung B</option>
+                                <option value="gedung-c">Gedung C</option>
+                                <option value="perpustakaan">Perpustakaan</option>
+                                <option value="kantin">Kantin</option>
+                                <option value="lapangan">Lapangan</option>
+                                <option value="parkiran">Parkiran</option>
+                            </select>
+                        </div>
+
+                        <div class="filter-group">
+                            <label>Tanggal Dari</label>
+                            <input type="date" id="dateFrom">
+                        </div>
+
+                        <div class="filter-group">
+                            <label>Tanggal Sampai</label>
+                            <input type="date" id="dateTo">
+                        </div>
+
+                        <div class="filter-group">
+                            <label>Status</label>
+                            <select id="statusFilter">
+                                <option value="">Semua Status</option>
+                                <option value="active">Aktif</option>
+                                <option value="verified">Terverifikasi</option>
+                                <option value="returned">Dikembalikan</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="filter-actions">
+                        <button class="btn-secondary" id="resetFilters">Reset Filter</button>
+                        <button class="btn-primary" id="applyFilters">Terapkan Filter</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Search Results -->
+            <div class="search-results">
+                <div class="results-header">
+                    <h2>Hasil Pencarian</h2>
+                    <span id="resultCount">0 hasil ditemukan</span>
+                </div>
+
+                <div class="items-grid" id="searchResults">
+                    <!-- Results will be loaded dynamically -->
+                </div>
+
+                <div id="noResults" class="no-items" style="display: none;">
+                    <img src="./public/assets/search-illustration.jpg" alt="No results" style="max-width: 300px; opacity: 0.5;">
+                    <h3>Tidak ada hasil ditemukan</h3>
+                    <p>Coba ubah kata kunci atau filter pencarian Anda</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <script type="module" src="./js/storage.js"></script>
+    <script type="module" src="./js/search.js"></script>
+</body>
+</html>

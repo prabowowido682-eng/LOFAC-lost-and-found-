@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" href="https://public-frontend-cos.metadl.com/mgx/img/favicon.png" type="image/png">
+    <title>Peta Lokasi - LOFAC</title>
+    <link rel="stylesheet" href="./style.css">
+    <link rel="stylesheet" href="./css/components.css">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="container">
+            <div class="nav-brand">
+                <h2>🔍 LOFAC</h2>
+            </div>
+            <ul class="nav-menu">
+                <li><a href="index.html">Beranda</a></li>
+                <li><a href="dashboard.html">Dashboard</a></li>
+                <li><a href="search.html">Pencarian</a></li>
+                <li><a href="map.html" class="active">Peta</a></li>
+                <li class="nav-user">
+                    <div class="user-menu">
+                        <span id="userName">User</span>
+                        <div class="dropdown">
+                            <a href="profile.html">Profil</a>
+                            <a href="#" id="logoutBtn">Keluar</a>
+                        </div>
+                    </div>
+                </li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Map Section -->
+    <section class="map-section">
+        <div class="container-fluid">
+            <div class="map-header">
+                <h1>Peta Lokasi Barang</h1>
+                <div class="map-filters">
+                    <button class="map-filter-btn active" data-type="all">Semua</button>
+                    <button class="map-filter-btn" data-type="lost">Barang Hilang</button>
+                    <button class="map-filter-btn" data-type="found">Barang Ditemukan</button>
+                </div>
+            </div>
+
+            <div class="map-container">
+                <!-- Map Canvas -->
+                <div class="map-canvas" id="mapCanvas">
+                    <div class="campus-map">
+                        <h3>Peta Kampus</h3>
+                        <!-- Location markers will be added dynamically -->
+                        <div class="location-marker" data-location="gedung-a" style="top: 20%; left: 30%;">
+                            <img src="./public/assets/map-location-pin.png" alt="Marker" class="marker-icon">
+                            <span class="marker-label">Gedung A</span>
+                            <div class="marker-count" id="marker-gedung-a">0</div>
+                        </div>
+                        <div class="location-marker" data-location="gedung-b" style="top: 20%; left: 60%;">
+                            <img src="./public/assets/map-location-pin.png" alt="Marker" class="marker-icon">
+                            <span class="marker-label">Gedung B</span>
+                            <div class="marker-count" id="marker-gedung-b">0</div>
+                        </div>
+                        <div class="location-marker" data-location="gedung-c" style="top: 50%; left: 45%;">
+                            <img src="./public/assets/map-location-pin.png" alt="Marker" class="marker-icon">
+                            <span class="marker-label">Gedung C</span>
+                            <div class="marker-count" id="marker-gedung-c">0</div>
+                        </div>
+                        <div class="location-marker" data-location="perpustakaan" style="top: 60%; left: 25%;">
+                            <img src="./public/assets/map-location-pin.png" alt="Marker" class="marker-icon">
+                            <span class="marker-label">Perpustakaan</span>
+                            <div class="marker-count" id="marker-perpustakaan">0</div>
+                        </div>
+                        <div class="location-marker" data-location="kantin" style="top: 70%; left: 55%;">
+                            <img src="./public/assets/map-location-pin.png" alt="Marker" class="marker-icon">
+                            <span class="marker-label">Kantin</span>
+                            <div class="marker-count" id="marker-kantin">0</div>
+                        </div>
+                        <div class="location-marker" data-location="lapangan" style="top: 40%; left: 75%;">
+                            <img src="./public/assets/map-location-pin.png" alt="Marker" class="marker-icon">
+                            <span class="marker-label">Lapangan</span>
+                            <div class="marker-count" id="marker-lapangan">0</div>
+                        </div>
+                        <div class="location-marker" data-location="parkiran" style="top: 80%; left: 35%;">
+                            <img src="./public/assets/map-location-pin.png" alt="Marker" class="marker-icon">
+                            <span class="marker-label">Parkiran</span>
+                            <div class="marker-count" id="marker-parkiran">0</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Location Details Sidebar -->
+                <div class="map-sidebar" id="mapSidebar">
+                    <div class="sidebar-header">
+                        <h3 id="sidebarTitle">Pilih Lokasi</h3>
+                        <button class="close-sidebar" id="closeSidebar">×</button>
+                    </div>
+                    <div class="sidebar-content" id="sidebarContent">
+                        <p>Klik pada marker di peta untuk melihat detail barang di lokasi tersebut</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Map Legend -->
+            <div class="map-legend">
+                <h4>Legenda</h4>
+                <div class="legend-item">
+                    <span class="legend-color" style="background: #ef4444;"></span>
+                    <span>Barang Hilang</span>
+                </div>
+                <div class="legend-item">
+                    <span class="legend-color" style="background: #10b981;"></span>
+                    <span>Barang Ditemukan</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <script type="module" src="./js/storage.js"></script>
+    <script type="module" src="./js/map.js"></script>
+</body>
+</html>

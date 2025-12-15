@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" href="https://public-frontend-cos.metadl.com/mgx/img/favicon.png" type="image/png">
+    <title>Detail Barang - LOFAC</title>
+    <link rel="stylesheet" href="./style.css">
+    <link rel="stylesheet" href="./css/components.css">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="container">
+            <div class="nav-brand">
+                <h2>🔍 LOFAC</h2>
+            </div>
+            <ul class="nav-menu">
+                <li><a href="index.html">Beranda</a></li>
+                <li><a href="dashboard.html">Dashboard</a></li>
+                <li><a href="search.html">Pencarian</a></li>
+                <li><a href="map.html">Peta</a></li>
+                <li class="nav-user">
+                    <div class="user-menu">
+                        <span id="userName">User</span>
+                        <div class="dropdown">
+                            <a href="profile.html">Profil</a>
+                            <a href="#" id="logoutBtn">Keluar</a>
+                        </div>
+                    </div>
+                </li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Item Detail Section -->
+    <section class="item-detail-section">
+        <div class="container">
+            <button class="back-btn" onclick="window.history.back()">← Kembali</button>
+            
+            <div class="item-detail-container">
+                <div class="item-images">
+                    <div class="main-image">
+                        <img id="mainImage" src="./public/assets/found-items-collection.jpg" alt="Item">
+                    </div>
+                    <div class="thumbnail-images" id="thumbnails">
+                        <!-- Thumbnails will be loaded dynamically -->
+                    </div>
+                </div>
+
+                <div class="item-info">
+                    <div class="item-status-badge" id="statusBadge">
+                        <!-- Status badge -->
+                    </div>
+                    
+                    <h1 id="itemTitle">Loading...</h1>
+                    
+                    <div class="item-meta">
+                        <span class="meta-item">📅 <span id="itemDate"></span></span>
+                        <span class="meta-item">📍 <span id="itemLocation"></span></span>
+                        <span class="meta-item">🏷️ <span id="itemCategory"></span></span>
+                    </div>
+
+                    <div class="item-description">
+                        <h3>Deskripsi</h3>
+                        <p id="itemDescription"></p>
+                    </div>
+
+                    <div class="item-details-grid">
+                        <div class="detail-item">
+                            <strong>Dilaporkan oleh:</strong>
+                            <span id="reporterName"></span>
+                        </div>
+                        <div class="detail-item" id="storageInfo" style="display: none;">
+                            <strong>Lokasi Penyimpanan:</strong>
+                            <span id="storageLocation"></span>
+                        </div>
+                        <div class="detail-item">
+                            <strong>Kontak:</strong>
+                            <span id="contactInfo"></span>
+                        </div>
+                    </div>
+
+                    <div class="item-actions">
+                        <button class="btn-primary" id="contactBtn">Hubungi Pelapor</button>
+                        <button class="btn-secondary" id="shareBtn">Bagikan</button>
+                    </div>
+
+                    <div id="adminActions" class="admin-actions" style="display: none;">
+                        <h3>Admin Actions</h3>
+                        <div class="admin-buttons">
+                            <button class="btn-success" id="verifyBtn">Verifikasi Laporan</button>
+                            <button class="btn-warning" id="markReturnedBtn">Tandai Dikembalikan</button>
+                            <button class="btn-danger" id="deleteBtn">Hapus Laporan</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Similar Items -->
+            <div class="similar-items">
+                <h2>Barang Serupa</h2>
+                <div class="items-grid" id="similarItems">
+                    <!-- Similar items will be loaded dynamically -->
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Modal -->
+    <div id="contactModal" class="modal">
+        <div class="modal-content">
+            <span class="close">&times;</span>
+            <h2>Hubungi Pelapor</h2>
+            <div class="contact-info">
+                <p>Anda dapat menghubungi pelapor melalui:</p>
+                <div class="contact-details">
+                    <p><strong>Kontak:</strong> <span id="modalContact"></span></p>
+                </div>
+                <p class="contact-note">Pastikan untuk memverifikasi identitas dan kepemilikan barang sebelum melakukan transaksi.</p>
+            </div>
+        </div>
+    </div>
+
+    <script type="module" src="./js/storage.js"></script>
+    <script type="module" src="./js/item-detail.js"></script>
+</body>
+</html>

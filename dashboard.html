@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" href="https://public-frontend-cos.metadl.com/mgx/img/favicon.png" type="image/png">
+    <title>Dashboard - LOFAC</title>
+    <link rel="stylesheet" href="./style.css">
+    <link rel="stylesheet" href="./css/components.css">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="container">
+            <div class="nav-brand">
+                <h2>🔍 LOFAC</h2>
+            </div>
+            <ul class="nav-menu">
+                <li><a href="index.html">Beranda</a></li>
+                <li><a href="dashboard.html" class="active">Dashboard</a></li>
+                <li><a href="search.html">Pencarian</a></li>
+                <li><a href="map.html">Peta</a></li>
+                <li class="nav-user">
+                    <div class="notification-icon">
+                        <img src="./public/assets/notification-bell.png" alt="Notifications" style="width: 24px; height: 24px;">
+                        <span class="notification-badge" id="notifCount">0</span>
+                    </div>
+                    <div class="user-menu">
+                        <span id="userName">User</span>
+                        <div class="dropdown">
+                            <a href="profile.html">Profil</a>
+                            <a href="#" id="logoutBtn">Keluar</a>
+                        </div>
+                    </div>
+                </li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Dashboard Header -->
+    <section class="dashboard-header">
+        <div class="container">
+            <div class="dashboard-actions">
+                <h1>Dashboard</h1>
+                <div class="action-buttons">
+                    <a href="report-lost.html" class="btn-primary">+ Laporkan Barang Hilang</a>
+                    <a href="report-found.html" class="btn-secondary">+ Laporkan Barang Ditemukan</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Filter Tabs -->
+    <section class="filter-section">
+        <div class="container">
+            <div class="filter-tabs">
+                <button class="tab-btn active" data-filter="all">Semua</button>
+                <button class="tab-btn" data-filter="lost">Barang Hilang</button>
+                <button class="tab-btn" data-filter="found">Barang Ditemukan</button>
+                <button class="tab-btn" data-filter="returned">Dikembalikan</button>
+            </div>
+            
+            <div class="filter-options">
+                <select id="categoryFilter" class="filter-select">
+                    <option value="">Semua Kategori</option>
+                    <option value="elektronik">Elektronik</option>
+                    <option value="dokumen">Dokumen</option>
+                    <option value="pakaian">Pakaian</option>
+                    <option value="aksesoris">Aksesoris</option>
+                    <option value="tas">Tas</option>
+                    <option value="lainnya">Lainnya</option>
+                </select>
+                
+                <select id="locationFilter" class="filter-select">
+                    <option value="">Semua Lokasi</option>
+                    <option value="gedung-a">Gedung A</option>
+                    <option value="gedung-b">Gedung B</option>
+                    <option value="gedung-c">Gedung C</option>
+                    <option value="perpustakaan">Perpustakaan</option>
+                    <option value="kantin">Kantin</option>
+                    <option value="lapangan">Lapangan</option>
+                    <option value="parkiran">Parkiran</option>
+                </select>
+                
+                <select id="sortFilter" class="filter-select">
+                    <option value="newest">Terbaru</option>
+                    <option value="oldest">Terlama</option>
+                </select>
+            </div>
+        </div>
+    </section>
+
+    <!-- Items Feed -->
+    <section class="items-feed">
+        <div class="container">
+            <div class="items-grid" id="itemsFeed">
+                <!-- Items will be loaded dynamically -->
+            </div>
+            
+            <div id="noItems" class="no-items" style="display: none;">
+                <img src="./public/assets/search-illustration.jpg" alt="No items" style="max-width: 300px; opacity: 0.5;">
+                <h3>Belum ada laporan</h3>
+                <p>Jadilah yang pertama melaporkan barang hilang atau ditemukan</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>🔍 LOFAC</h3>
+                    <p>Sistem Lost and Found Campus</p>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2024 LOFAC. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script type="module" src="./js/storage.js"></script>
+    <script type="module" src="./js/dashboard.js"></script>
+</body>
+</html>

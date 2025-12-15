@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" href="https://public-frontend-cos.metadl.com/mgx/img/favicon.png" type="image/png">
+    <title>Admin Dashboard - LOFAC</title>
+    <link rel="stylesheet" href="./style.css">
+    <link rel="stylesheet" href="./css/components.css">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="container">
+            <div class="nav-brand">
+                <h2>🔍 LOFAC Admin</h2>
+            </div>
+            <ul class="nav-menu">
+                <li><a href="index.html">Beranda</a></li>
+                <li><a href="dashboard.html">Dashboard</a></li>
+                <li><a href="admin.html" class="active">Admin Panel</a></li>
+                <li class="nav-user">
+                    <div class="user-menu">
+                        <span id="userName">Admin</span>
+                        <div class="dropdown">
+                            <a href="profile.html">Profil</a>
+                            <a href="#" id="logoutBtn">Keluar</a>
+                        </div>
+                    </div>
+                </li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Admin Dashboard -->
+    <section class="admin-section">
+        <div class="container">
+            <h1>Admin Dashboard</h1>
+
+            <!-- Statistics -->
+            <div class="admin-stats">
+                <div class="stat-card">
+                    <div class="stat-icon">📊</div>
+                    <div class="stat-info">
+                        <h3 id="totalReports">0</h3>
+                        <p>Total Laporan</p>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon">⏳</div>
+                    <div class="stat-info">
+                        <h3 id="pendingReports">0</h3>
+                        <p>Menunggu Verifikasi</p>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon">✅</div>
+                    <div class="stat-info">
+                        <h3 id="verifiedReports">0</h3>
+                        <p>Terverifikasi</p>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon">🎉</div>
+                    <div class="stat-info">
+                        <h3 id="returnedItems">0</h3>
+                        <p>Barang Dikembalikan</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Admin Tabs -->
+            <div class="admin-tabs">
+                <button class="tab-btn active" data-tab="pending">Menunggu Verifikasi</button>
+                <button class="tab-btn" data-tab="all">Semua Laporan</button>
+                <button class="tab-btn" data-tab="users">Manajemen User</button>
+            </div>
+
+            <!-- Pending Reports Tab -->
+            <div class="tab-content active" id="pending">
+                <div class="admin-table">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>ID</th>
+                                <th>Tipe</th>
+                                <th>Nama Barang</th>
+                                <th>Kategori</th>
+                                <th>Lokasi</th>
+                                <th>Pelapor</th>
+                                <th>Tanggal</th>
+                                <th>Aksi</th>
+                            </tr>
+                        </thead>
+                        <tbody id="pendingTableBody">
+                            <!-- Pending reports will be loaded here -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- All Reports Tab -->
+            <div class="tab-content" id="all">
+                <div class="admin-filters">
+                    <select id="adminTypeFilter">
+                        <option value="">Semua Tipe</option>
+                        <option value="lost">Barang Hilang</option>
+                        <option value="found">Barang Ditemukan</option>
+                    </select>
+                    <select id="adminStatusFilter">
+                        <option value="">Semua Status</option>
+                        <option value="active">Aktif</option>
+                        <option value="verified">Terverifikasi</option>
+                        <option value="returned">Dikembalikan</option>
+                    </select>
+                </div>
+                <div class="admin-table">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>ID</th>
+                                <th>Tipe</th>
+                                <th>Nama Barang</th>
+                                <th>Status</th>
+                                <th>Pelapor</th>
+                                <th>Tanggal</th>
+                                <th>Aksi</th>
+                            </tr>
+                        </thead>
+                        <tbody id="allReportsTableBody">
+                            <!-- All reports will be loaded here -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- Users Tab -->
+            <div class="tab-content" id="users">
+                <div class="admin-table">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>ID</th>
+                                <th>Nama</th>
+                                <th>Email</th>
+                                <th>Role</th>
+                                <th>Reputasi</th>
+                                <th>Total Laporan</th>
+                                <th>Aksi</th>
+                            </tr>
+                        </thead>
+                        <tbody id="usersTableBody">
+                            <!-- Users will be loaded here -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Verification Modal -->
+    <div id="verifyModal" class="modal">
+        <div class="modal-content">
+            <span class="close">&times;</span>
+            <h2>Verifikasi Laporan</h2>
+            <div id="verifyContent">
+                <!-- Item details for verification -->
+            </div>
+            <div class="modal-actions">
+                <button class="btn-secondary" id="cancelVerify">Batal</button>
+                <button class="btn-success" id="confirmVerify">Verifikasi</button>
+            </div>
+        </div>
+    </div>
+
+    <script type="module" src="./js/storage.js"></script>
+    <script type="module" src="./js/admin.js"></script>
+</body>
+</html>

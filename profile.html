@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" href="https://public-frontend-cos.metadl.com/mgx/img/favicon.png" type="image/png">
+    <title>Profil - LOFAC</title>
+    <link rel="stylesheet" href="./style.css">
+    <link rel="stylesheet" href="./css/components.css">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="container">
+            <div class="nav-brand">
+                <h2>🔍 LOFAC</h2>
+            </div>
+            <ul class="nav-menu">
+                <li><a href="index.html">Beranda</a></li>
+                <li><a href="dashboard.html">Dashboard</a></li>
+                <li><a href="search.html">Pencarian</a></li>
+                <li><a href="map.html">Peta</a></li>
+                <li class="nav-user">
+                    <div class="user-menu">
+                        <span id="userName">User</span>
+                        <div class="dropdown">
+                            <a href="profile.html" class="active">Profil</a>
+                            <a href="#" id="logoutBtn">Keluar</a>
+                        </div>
+                    </div>
+                </li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Profile Section -->
+    <section class="profile-section">
+        <div class="container">
+            <div class="profile-container">
+                <!-- Profile Header -->
+                <div class="profile-header">
+                    <div class="profile-avatar">
+                        <div class="avatar-circle" id="avatarCircle">U</div>
+                    </div>
+                    <div class="profile-info">
+                        <h1 id="profileName">Loading...</h1>
+                        <p id="profileEmail"><a href="/cdn-cgi/l/email-protection" class="__cf_email__" data-cfemail="a8cdc5c9c1c4e8c3c9c5d8dddb86c9cb86c1cc">[email&#160;protected]</a></p>
+                        <div class="profile-stats">
+                            <div class="stat">
+                                <strong id="reputationPoints">0</strong>
+                                <span>Poin Reputasi</span>
+                            </div>
+                            <div class="stat">
+                                <strong id="totalReports">0</strong>
+                                <span>Total Laporan</span>
+                            </div>
+                            <div class="stat">
+                                <strong id="helpedCount">0</strong>
+                                <span>Barang Dikembalikan</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Badges Section -->
+                <div class="badges-section">
+                    <h2>Badge Reputasi</h2>
+                    <div class="badges-grid" id="badgesGrid">
+                        <div class="badge-card">
+                            <img src="./public/assets/community-badge-helper.png" alt="Helper Badge">
+                            <h3>Helper</h3>
+                            <p>Membantu 5+ orang menemukan barang</p>
+                            <span class="badge-status locked" id="helperBadge">🔒 Terkunci</span>
+                        </div>
+                        <div class="badge-card">
+                            <img src="./public/assets/community-badge-trusted.png" alt="Trusted User Badge">
+                            <h3>Trusted User</h3>
+                            <p>Laporan terverifikasi 10+ kali</p>
+                            <span class="badge-status locked" id="trustedBadge">🔒 Terkunci</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Activity Tabs -->
+                <div class="activity-section">
+                    <div class="activity-tabs">
+                        <button class="tab-btn active" data-tab="myReports">Laporan Saya</button>
+                        <button class="tab-btn" data-tab="history">Riwayat</button>
+                    </div>
+
+                    <div class="tab-content active" id="myReports">
+                        <div class="reports-filter">
+                            <button class="filter-btn active" data-filter="all">Semua</button>
+                            <button class="filter-btn" data-filter="lost">Barang Hilang</button>
+                            <button class="filter-btn" data-filter="found">Barang Ditemukan</button>
+                        </div>
+                        <div class="items-grid" id="myReportsGrid">
+                            <!-- User's reports will be loaded here -->
+                        </div>
+                    </div>
+
+                    <div class="tab-content" id="history">
+                        <div class="history-list" id="historyList">
+                            <!-- Activity history will be loaded here -->
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <script data-cfasync="false" src="/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js"></script><script type="module" src="./js/storage.js"></script>
+    <script type="module" src="./js/profile.js"></script>
+</body>
+</html>

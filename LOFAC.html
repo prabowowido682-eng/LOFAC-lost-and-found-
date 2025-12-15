@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" href="https://public-frontend-cos.metadl.com/mgx/img/favicon.png" type="image/png">
+    <title>LOFAC - Lost and Found Campus System</title>
+    <link rel="stylesheet" href="./style.css">
+    <link rel="stylesheet" href="./css/components.css">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="container">
+            <div class="nav-brand">
+                <h2>🔍 LOFAC</h2>
+            </div>
+            <ul class="nav-menu">
+                <li><a href="index.html" class="active">Beranda</a></li>
+                <li><a href="dashboard.html">Dashboard</a></li>
+                <li><a href="search.html">Pencarian</a></li>
+                <li><a href="map.html">Peta</a></li>
+                <li><a href="login.html" class="btn-primary">Masuk</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="container">
+            <div class="hero-content">
+                <div class="hero-text">
+                    <h1>Temukan Barang Hilang Anda dengan Mudah</h1>
+                    <p>LOFAC adalah sistem terpusat untuk melaporkan dan menemukan barang hilang di kampus. Bergabunglah dengan komunitas kami untuk saling membantu.</p>
+                    <div class="hero-buttons">
+                        <a href="report-lost.html" class="btn-primary">Laporkan Barang Hilang</a>
+                        <a href="report-found.html" class="btn-secondary">Laporkan Barang Ditemukan</a>
+                    </div>
+                </div>
+                <div class="hero-image">
+                    <img src="./public/assets/hero-campus-community.jpg" alt="Campus Community">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Stats Section -->
+    <section class="stats">
+        <div class="container">
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <h3 id="totalLost">0</h3>
+                    <p>Barang Hilang Dilaporkan</p>
+                </div>
+                <div class="stat-card">
+                    <h3 id="totalFound">0</h3>
+                    <p>Barang Ditemukan</p>
+                </div>
+                <div class="stat-card">
+                    <h3 id="totalReturned">0</h3>
+                    <p>Barang Berhasil Dikembalikan</p>
+                </div>
+                <div class="stat-card">
+                    <h3 id="totalUsers">0</h3>
+                    <p>Pengguna Aktif</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section class="features">
+        <div class="container">
+            <h2 class="section-title">Fitur Utama LOFAC</h2>
+            <div class="features-grid">
+                <div class="feature-card">
+                    <div class="feature-icon">📝</div>
+                    <h3>Pelaporan Mudah</h3>
+                    <p>Laporkan barang hilang atau ditemukan dengan formulir lengkap dan upload foto</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">🔔</div>
+                    <h3>Notifikasi Real-Time</h3>
+                    <p>Dapatkan notifikasi instant ketika ada barang yang cocok dengan laporan Anda</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">🔍</div>
+                    <h3>Pencarian Cerdas</h3>
+                    <p>Filter berdasarkan kategori, lokasi, tanggal untuk menemukan barang lebih cepat</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">🗺️</div>
+                    <h3>Peta Lokasi</h3>
+                    <p>Visualisasi lokasi barang hilang/ditemukan dalam peta interaktif</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">⭐</div>
+                    <h3>Sistem Reputasi</h3>
+                    <p>Dapatkan badge dan poin untuk setiap bantuan yang Anda berikan</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">🔒</div>
+                    <h3>Aman & Terpercaya</h3>
+                    <p>Verifikasi identitas dan validasi admin untuk keamanan maksimal</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Recent Items Section -->
+    <section class="recent-items">
+        <div class="container">
+            <h2 class="section-title">Laporan Terbaru</h2>
+            <div class="items-grid" id="recentItemsGrid">
+                <!-- Items will be loaded dynamically -->
+            </div>
+            <div class="text-center">
+                <a href="dashboard.html" class="btn-primary">Lihat Semua Laporan</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>🔍 LOFAC</h3>
+                    <p>Sistem Lost and Found Campus yang menghubungkan komunitas kampus untuk saling membantu menemukan barang hilang.</p>
+                </div>
+                <div class="footer-section">
+                    <h4>Menu</h4>
+                    <ul>
+                        <li><a href="index.html">Beranda</a></li>
+                        <li><a href="dashboard.html">Dashboard</a></li>
+                        <li><a href="search.html">Pencarian</a></li>
+                        <li><a href="map.html">Peta</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Bantuan</h4>
+                    <ul>
+                        <li><a href="#">Cara Menggunakan</a></li>
+                        <li><a href="#">FAQ</a></li>
+                        <li><a href="#">Kontak</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2024 LOFAC. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script type="module" src="./script.js"></script>
+    <script type="module" src="./js/storage.js"></script>
+</body>
+</html>

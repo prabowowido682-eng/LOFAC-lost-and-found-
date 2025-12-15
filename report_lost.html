@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" href="https://public-frontend-cos.metadl.com/mgx/img/favicon.png" type="image/png">
+    <title>Laporkan Barang Hilang - LOFAC</title>
+    <link rel="stylesheet" href="./style.css">
+    <link rel="stylesheet" href="./css/components.css">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="container">
+            <div class="nav-brand">
+                <h2>🔍 LOFAC</h2>
+            </div>
+            <ul class="nav-menu">
+                <li><a href="index.html">Beranda</a></li>
+                <li><a href="dashboard.html">Dashboard</a></li>
+                <li><a href="search.html">Pencarian</a></li>
+                <li><a href="map.html">Peta</a></li>
+                <li class="nav-user">
+                    <div class="user-menu">
+                        <span id="userName">User</span>
+                        <div class="dropdown">
+                            <a href="profile.html">Profil</a>
+                            <a href="#" id="logoutBtn">Keluar</a>
+                        </div>
+                    </div>
+                </li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Report Form Section -->
+    <section class="report-section">
+        <div class="container">
+            <div class="report-container">
+                <div class="report-header">
+                    <h1>Laporkan Barang Hilang</h1>
+                    <p>Isi formulir di bawah ini dengan lengkap untuk membantu proses pencarian</p>
+                </div>
+
+                <form id="reportLostForm" class="report-form">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="itemName">Nama Barang *</label>
+                            <input type="text" id="itemName" name="itemName" placeholder="Contoh: iPhone 13 Pro" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="category">Kategori *</label>
+                            <select id="category" name="category" required>
+                                <option value="">Pilih Kategori</option>
+                                <option value="elektronik">Elektronik</option>
+                                <option value="dokumen">Dokumen</option>
+                                <option value="pakaian">Pakaian</option>
+                                <option value="aksesoris">Aksesoris</option>
+                                <option value="tas">Tas</option>
+                                <option value="lainnya">Lainnya</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="description">Deskripsi Lengkap *</label>
+                        <textarea id="description" name="description" rows="4" placeholder="Jelaskan ciri-ciri barang, warna, merek, kondisi, dll." required></textarea>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="location">Lokasi Terakhir *</label>
+                            <select id="location" name="location" required>
+                                <option value="">Pilih Lokasi</option>
+                                <option value="gedung-a">Gedung A</option>
+                                <option value="gedung-b">Gedung B</option>
+                                <option value="gedung-c">Gedung C</option>
+                                <option value="perpustakaan">Perpustakaan</option>
+                                <option value="kantin">Kantin</option>
+                                <option value="lapangan">Lapangan</option>
+                                <option value="parkiran">Parkiran</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="lostDate">Tanggal Hilang *</label>
+                            <input type="date" id="lostDate" name="lostDate" required>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="contactInfo">Informasi Kontak *</label>
+                        <input type="text" id="contactInfo" name="contactInfo" placeholder="Nomor WhatsApp atau Email" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="photos">Upload Foto Barang (Opsional)</label>
+                        <input type="file" id="photos" name="photos" accept="image/*" multiple>
+                        <small>Upload foto barang untuk memudahkan identifikasi (maksimal 3 foto)</small>
+                        <div id="photoPreview" class="photo-preview"></div>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="checkbox-label">
+                            <input type="checkbox" id="agreeTerms" required>
+                            <span>Saya menyatakan bahwa informasi yang saya berikan adalah benar dan akurat</span>
+                        </label>
+                    </div>
+
+                    <div class="form-actions">
+                        <button type="button" class="btn-secondary" onclick="window.location.href='dashboard.html'">Batal</button>
+                        <button type="submit" class="btn-primary">Kirim Laporan</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <script type="module" src="./js/storage.js"></script>
+    <script type="module" src="./js/report.js"></script>
+</body>
+</html>
